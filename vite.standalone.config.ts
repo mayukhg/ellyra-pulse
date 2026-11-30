@@ -5,12 +5,20 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+const stub = (f: string) => fileURLToPath(new URL(`./standalone/stubs/${f}`, import.meta.url));
+
 export default defineConfig({
   root: fileURLToPath(new URL("./standalone", import.meta.url)),
   base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    // Analytics are never initialised here, so swap in no-op stubs to keep the Mixpanel
+    // (incl. session recording) and Hotjar SDKs out of the bundle. Exact matches go first.
+    alias: [
+      { find: /^@\/lib\/mixpanel$/, replacement: stub("mixpanel.ts") },
+      { find: /^@\/lib\/hotjar$/, replacement: stub("hotjar.ts") },
+      { find: "@", replacement: fileURLToPath(new URL("./src", import.meta.url)) },
+    ],
   },
   build: {
     outDir: fileURLToPath(new URL("./dist-standalone", import.meta.url)),
