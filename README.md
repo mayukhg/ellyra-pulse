@@ -193,6 +193,23 @@ records an earlier run and is not the current count. What those tests do and do 
 
 ---
 
+## Standalone HTML version
+
+[`standalone/ellyra-pulse-standalone.html`](standalone/ellyra-pulse-standalone.html) is the whole
+dashboard in one self-contained file: all four tabs (executive scorecard, root cause & ABSA,
+verbatims & closed loop, workflow simulator), with the same seeded corpus, filters, charts and
+simulator pipeline as the running app. Download it and open it in any modern browser — no
+install, no server. The JavaScript and CSS are inlined; the only external request is the
+Google Fonts stylesheet, and the page falls back to system fonts offline. Hotjar and Mixpanel
+are not initialised in this build, and closed-loop actions do not persist (as in the app).
+
+The shared UI lives in `src/components/nps/Dashboard.tsx`, which the `/` route also renders.
+To rebuild the file after changing the dashboard:
+
+```sh
+npm run build:standalone
+```
+
 ## How to bring up the app
 
 The frontend and backend API run as a single TanStack Start process (`bun run dev` / `npm run
